@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+      <h2 style="margin: 0;">Recent submissions</h2>
+      <form method="post" action="/history/clear" onsubmit="return confirm('Clear all history?');">
+        <button class="btn" type="submit">Clear history</button>
+      </form>
+    </div>
+    {% if submissions %}
+      <div style="display: grid; gap: 12px; margin-top: 12px;">
+        {% for s in submissions %}
+          <div style="border: 1px solid #1d2440; border-radius: 8px; padding: 12px; background: #0b1226;">
+            <div class="muted" style="font-size: 12px;">{{ s.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px;">
+              <div>
+                <div class="muted">Code</div>
+                <pre>{{ s.code }}</pre>
+              </div>
+              <div>
+                <div class="muted">Output</div>
+                <pre>{{ s.output }}</pre>
+                {% if s.error %}
+                  <div class="flash" style="margin-top: 8px;">Error: {{ s.error }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No submissions yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

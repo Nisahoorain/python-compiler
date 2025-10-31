@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card">
+    <h2>Write Python code and run</h2>
+    <form id="run-form">
+      <div class="row">
+        <div>
+          <label class="muted">Editor</label>
+          <textarea id="code" name="code" placeholder="# Example\nprint('Hello, world!')">{{ code }}</textarea>
+        </div>
+        <div>
+          <label class="muted">Output</label>
+          <pre id="output">{% if result %}{{ result.output }}{% endif %}</pre>
+          <div id="error-box" class="flash" style="margin-top: 12px; display: none;"></div>
+          <div class="muted" id="meta" style="margin-top: 6px;"></div>
+        </div>
+      </div>
+      <div style="margin-top: 12px; display: flex; gap: 8px; align-items: center;">
+        <button class="btn" type="submit">Run ▶</button>
+        <a class="muted" href="/history">View history</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('run-form');
+    const codeEl = document.getElementById('code');
+    const outputEl = document.getElementById('output');
+    const errorBox = document.getElementById('error-box');
+    const metaEl = document.getElementById('meta');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+      metaEl.textContent = '';
+      outputEl.textContent = 'Running...';
+      try {
+        const res = await fetch('/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: codeEl.value })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          outputEl.textContent = '';
+          errorBox.style.display = 'block';
+          errorBox.textContent = data.error || 'Request failed';
+          return;
+        }
+        outputEl.textContent = data.output || '';
+        if (data.error) {
+          errorBox.style.display = 'block';
+          errorBox.textContent = 'Error: ' + data.error;
+        } else {
+          errorBox.style.display = 'none';
+          errorBox.textContent = '';
+        }
+        metaEl.textContent = `Time: ${data.runtime_ms} ms`;
+      } catch (err) {
+        outputEl.textContent = '';
+        errorBox.style.display = 'block';
+        errorBox.textContent = 'Network error';
+      }
+    });
+  </script>
+{% endblock %}

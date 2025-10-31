@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Python Compiler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <style>
+      body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #0b1020; color: #e6eaf2; }
+      header { background: #11162a; padding: 16px 20px; border-bottom: 1px solid #1d2440; }
+      header a { color: #e6eaf2; text-decoration: none; font-weight: 600; }
+      main { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+      .card { background: #0f1428; border: 1px solid #1d2440; border-radius: 10px; padding: 16px; }
+      .row { display: flex; gap: 16px; }
+      .row > * { flex: 1 1 0; }
+      textarea { width: 100%; min-height: 320px; background: #0a0f22; color: #e6eaf2; border: 1px solid #1d2440; border-radius: 8px; padding: 12px; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      pre { white-space: pre-wrap; word-wrap: break-word; background: #0a0f22; border: 1px solid #1d2440; border-radius: 8px; padding: 12px; min-height: 320px; }
+      .btn { background: #2b6ef4; border: none; color: white; padding: 10px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+      .btn:hover { background: #205de0; }
+      .muted { color: #93a0b4; }
+      .nav { display: flex; gap: 12px; }
+      .nav a { color: #93a0b4; text-decoration: none; }
+      .nav a.active { color: #e6eaf2; }
+      .flash { background: #2a1220; border: 1px solid #5b2a3e; color: #ff9bbc; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; }
+      h1, h2, h3 { margin-top: 0; }
+      .toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+      .btn-secondary { background: #1c233f; border: 1px solid #2a335a; color: #e6eaf2; }
+      .btn-secondary:hover { background: #242d50; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div style="max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+        <a href="/">Python Compiler</a>
+        <nav class="nav">
+          <a href="/" class="{% if request.path == '/' %}active{% endif %}">Editor</a>
+          <a href="/history" class="{% if request.path.startswith('/history') %}active{% endif %}">History</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>if (window.hljs) { document.querySelectorAll('pre').forEach(el => hljs.highlightElement(el)); }</script>
+  </body>
+</html>
